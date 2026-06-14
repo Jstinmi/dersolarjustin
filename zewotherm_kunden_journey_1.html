@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ihre Wärmepumpen-Beratung | Revoltaic × ZEWOTHERM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:      #0B1F3A;
+  --navy2:     #132B4F;
+  --blue:      #1A5BB5;
+  --blue-lt:   #EBF5FB;
+  --green:     #18A34A;
+  --green-lt:  #EDFBF3;
+  --amber:     #E8950A;
+  --amber-lt:  #FEF7E8;
+  --white:     #FFFFFF;
+  --gray-50:   #F5F8FC;
+  --gray-100:  #EBF0F7;
+  --gray-200:  #D4DEED;
+  --gray-500:  #6B7F96;
+  --text:      #0B1F3A;
+  --r:         16px;
+  --r-sm:      10px;
+  --shadow:    0 2px 16px rgba(11,31,58,.08);
+  --shadow-lg: 0 8px 40px rgba(11,31,58,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--text);line-height:1.65;font-size:15px}
+
+/* TOPBAR */
+.topbar{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.topbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;flex-wrap:nowrap;min-height:60px}
+.topbar-brand{display:flex;align-items:center;gap:10px;padding:0 24px;border-right:1px solid rgba(255,255,255,.1);flex-shrink:0}
+.brand-badge{background:var(--amber);color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:11px;padding:3px 9px;border-radius:6px;letter-spacing:.5px}
+.brand-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:16px;color:#fff}
+.brand-name small{font-weight:400;opacity:.55;font-size:12px;margin-left:3px}
+.tab-nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:0 20px;height:60px;justify-content:center;cursor:pointer;border:none;background:transparent;border-bottom:3px solid transparent;transition:all .2s;gap:1px;position:relative}
+.tab-btn .tb-icon{font-size:16px;line-height:1}
+.tab-btn .tb-label{font-size:11px;font-weight:600;color:rgba(255,255,255,.45);white-space:nowrap;transition:color .2s}
+.tab-btn:hover .tb-label{color:rgba(255,255,255,.8)}
+.tab-btn.active{border-bottom-color:var(--amber)}
+.tab-btn.active .tb-label{color:#fff}
+.tab-btn.done .tb-label{color:rgba(255,255,255,.6)}
+.tab-btn.done::after{content:'✓';position:absolute;top:6px;right:6px;width:14px;height:14px;background:var(--green);border-radius:50%;font-size:8px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;line-height:14px;text-align:center}
+.progress-strip{height:3px;background:rgba(255,255,255,.08)}
+.progress-fill{height:3px;background:linear-gradient(90deg,var(--amber),#F5A623);transition:width .5s ease}
+
+/* MAIN */
+.main{max-width:1000px;margin:0 auto;padding:36px 20px 100px}
+.panel{display:none}
+.panel.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{border-radius:var(--r);overflow:hidden;margin-bottom:32px}
+.hero-inner{padding:44px 48px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 50%,var(--blue) 100%);color:#fff;position:relative}
+.hero-inner::after{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.hero-eyebrow{font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.hero-title{font-family:'Outfit',sans-serif;font-size:30px;font-weight:800;line-height:1.2;margin-bottom:10px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.65);max-width:580px;line-height:1.6}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:500}
+.chip.g{background:rgba(24,163,74,.3);border-color:rgba(24,163,74,.5)}
+.chip.a{background:rgba(232,149,10,.3);border-color:rgba(232,149,10,.5);color:#FDD380}
+
+/* SECTION */
+.sec{margin:36px 0 16px;display:flex;align-items:flex-start;gap:14px}
+.sec-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;margin-top:2px}
+.sec h3{font-family:'Outfit',sans-serif;font-size:21px;font-weight:800;color:var(--navy);line-height:1.2}
+.sec p{font-size:13px;color:var(--gray-500);margin-top:3px}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--gray-100);box-shadow:var(--shadow);padding:26px;margin-bottom:16px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
+.card-grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
+.card h4{font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.card>p{font-size:14px;color:var(--gray-500);line-height:1.65}
+
+/* BIG STAT */
+.big-stat{text-align:center;padding:28px 20px}
+.big-num{font-family:'Outfit',sans-serif;font-size:52px;font-weight:900;line-height:1;color:var(--navy)}
+.big-unit{font-size:22px;font-weight:700;color:var(--gray-500)}
+.big-label{font-size:13px;color:var(--gray-500);margin-top:8px;line-height:1.4}
+.big-num.g{color:var(--green)}.big-num.a{color:var(--amber)}.big-num.b{color:var(--blue)}
+
+/* INFO */
+.info{border-radius:var(--r-sm);padding:16px 18px;margin-bottom:14px;display:flex;gap:12px;font-size:13.5px;line-height:1.6}
+.info.blue{background:var(--blue-lt);border-left:3px solid var(--blue)}
+.info.green{background:var(--green-lt);border-left:3px solid var(--green)}
+.info.amber{background:var(--amber-lt);border-left:3px solid var(--amber)}
+.info .ico{font-size:20px;flex-shrink:0;margin-top:1px}
+.info strong{display:block;font-weight:700;color:var(--navy);margin-bottom:3px}
+
+/* SCOP BARS */
+.scop-row{margin-bottom:14px}
+.scop-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.scop-name{font-size:13.5px;font-weight:600;color:var(--navy)}
+.scop-val{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800}
+.scop-track{height:12px;background:var(--gray-100);border-radius:6px;overflow:hidden}
+.scop-fill{height:12px;border-radius:6px}
+.sf-green{background:linear-gradient(90deg,var(--green),#2ECC71)}
+.sf-gray{background:var(--gray-200)}
+.sf-lt{background:#CBD5E0}
+
+/* FEATURE LIST */
+.feat-list{list-style:none}
+.feat-list li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--gray-100);font-size:14px;align-items:flex-start}
+.feat-list li:last-child{border-bottom:none}
+.fi{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:1px}
+.feat-list strong{display:block;font-weight:700;color:var(--navy);margin-bottom:2px;font-size:13.5px}
+.feat-list span{font-size:13px;color:var(--gray-500)}
+
+/* SPEC ROW */
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--gray-100);font-size:13.5px}
+.spec-row:last-child{border-bottom:none}
+.spec-key{color:var(--gray-500)}
+.spec-val{font-weight:700;color:var(--navy);text-align:right}
+.spec-val.green{color:var(--green)}
+
+/* COMPARISON TABLE */
+.cmp-table{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;font-size:13.5px;box-shadow:var(--shadow)}
+.cmp-table thead tr{background:var(--navy)}
+.cmp-table thead th{padding:13px 16px;color:#fff;font-weight:700;text-align:left;font-family:'Outfit',sans-serif;font-size:13px}
+.cmp-table tbody tr:nth-child(odd){background:var(--white)}
+.cmp-table tbody tr:nth-child(even){background:var(--gray-50)}
+.cmp-table td{padding:11px 16px;vertical-align:middle;border-bottom:1px solid var(--gray-100)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table td:first-child{font-weight:700;color:var(--navy);background:var(--blue-lt)!important}
+.cmp-table .good{color:var(--green);font-weight:700}
+.cmp-table .muted{color:#94A3B8}
+.best-badge{background:var(--green);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px}
+.new-badge{background:var(--amber);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px}
+
+/* FLOW STEPS */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--gray-200)}
+.flow-step{padding:24px 18px;text-align:center;background:var(--white);border-right:1px solid var(--gray-200);position:relative}
+.flow-step:last-child{border-right:none}
+.flow-num{width:40px;height:40px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:16px}
+.flow-step h5{font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;color:var(--navy);margin-bottom:6px}
+.flow-step p{font-size:12.5px;color:var(--gray-500);line-height:1.5}
+.flow-arr{position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--amber);border-radius:50%;z-index:1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800}
+.flow-step:last-child .flow-arr{display:none}
+
+/* SAVING BLOCK */
+.saving-block{border-radius:var(--r);padding:28px 32px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.saving-num{font-family:'Outfit',sans-serif;font-size:64px;font-weight:900;line-height:1;color:var(--amber)}
+.saving-text h4{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;margin-bottom:6px}
+.saving-text p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.6;max-width:480px}
+
+/* PV FLOW */
+.pv-flow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:center;gap:0;margin:16px 0}
+.pv-box{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--r-sm);padding:18px 14px;text-align:center;box-shadow:var(--shadow)}
+.pv-box .pico{font-size:32px;margin-bottom:8px}
+.pv-box strong{display:block;font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;color:var(--navy)}
+.pv-box span{font-size:12px;color:var(--gray-500);line-height:1.4;display:block;margin-top:3px}
+.pv-arrow{text-align:center;font-size:22px;color:var(--amber);font-weight:900}
+
+/* GUARANTEE */
+.guarantee{display:flex;gap:20px;align-items:flex-start;background:linear-gradient(135deg,#F0FBF5,#E0F7EA);border-radius:var(--r);padding:24px 26px;border:1px solid rgba(24,163,74,.15)}
+.guarantee h4{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.guarantee p{font-size:13.5px;color:var(--gray-500);line-height:1.6}
+
+/* QUOTE */
+.quote{border-radius:var(--r-sm);background:var(--green-lt);border-left:4px solid var(--green);padding:18px 20px;font-size:14px;line-height:1.65;color:var(--navy);font-style:italic;margin-bottom:14px}
+
+/* CTA */
+.cta-block{border-radius:var(--r);background:linear-gradient(135deg,var(--navy),#0F3060);padding:40px 44px;text-align:center;color:#fff;margin-top:32px}
+.cta-block h3{font-family:'Outfit',sans-serif;font-size:26px;font-weight:800;margin-bottom:10px}
+.cta-block p{font-size:15px;color:rgba(255,255,255,.65);max-width:500px;margin:0 auto 24px;line-height:1.65}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:var(--r-sm);font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;cursor:pointer;border:none;background:var(--green);color:#fff;transition:all .2s;text-decoration:none}
+.btn-primary:hover{background:#13883D;transform:translateY(-2px);box-shadow:0 8px 24px rgba(24,163,74,.4)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:var(--r-sm);font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;transition:all .2s;text-decoration:none;margin-left:12px}
+.btn-outline:hover{border-color:rgba(255,255,255,.6)}
+.cta-note{font-size:12px;color:rgba(255,255,255,.35);margin-top:14px}
+
+/* FOOT NAV */
+.foot-nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--gray-100);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;z-index:100;box-shadow:0 -2px 16px rgba(0,0,0,.07)}
+.foot-label{font-size:12.5px;color:var(--gray-500)}
+.foot-label span{color:var(--navy);font-weight:700}
+.foot-btns{display:flex;gap:10px}
+.btn-nav{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--r-sm);font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+.btn-back{background:var(--gray-100);color:var(--navy)}.btn-back:hover{background:var(--gray-200)}
+.btn-fwd{background:var(--navy);color:#fff}.btn-fwd:hover{background:var(--blue)}
+
+.divider{height:1px;background:var(--gray-100);margin:28px 0}
+
+@media(max-width:680px){
+  .flow{grid-template-columns:1fr}
+  .flow-step{border-right:none;border-bottom:1px solid var(--gray-200)}
+  .flow-arr{display:none}
+  .hero-inner{padding:26px 22px}
+  .hero-title{font-size:22px}
+  .card-grid,.card-grid-3{grid-template-columns:1fr}
+  .saving-block{flex-direction:column;gap:14px}
+  .saving-num{font-size:48px}
+  .cta-block{padding:28px 22px}
+  .btn-outline{margin-left:0;margin-top:10px}
+  .pv-flow{grid-template-columns:1fr}
+  .pv-arrow{transform:rotate(90deg)}
+  .main{padding:24px 14px 100px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <div class="brand-badge">⚡</div>
+      <div class="brand-name">Revoltaic<small>× ZEWOTHERM</small></div>
+    </div>
+    <nav class="tab-nav" id="tabNav">
+      <button class="tab-btn active" id="tab0" onclick="showPanel(0)"><span class="tb-icon">🌡️</span><span class="tb-label">Wie funktioniert das?</span></button>
+      <button class="tab-btn" id="tab1" onclick="showPanel(1)"><span class="tb-icon">💶</span><span class="tb-label">Was bringt mir das?</span></button>
+      <button class="tab-btn" id="tab2" onclick="showPanel(2)"><span class="tb-icon">⚡</span><span class="tb-label">ZEWO ALPHA</span></button>
+      <button class="tab-btn" id="tab3" onclick="showPanel(3)"><span class="tb-icon">🚀</span><span class="tb-label">ZEWO LAMBDA</span></button>
+      <button class="tab-btn" id="tab4" onclick="showPanel(4)"><span class="tb-icon">☀️</span><span class="tb-label">PV & Strom sparen</span></button>
+      <button class="tab-btn" id="tab5" onclick="showPanel(5)"><span class="tb-icon">✅</span><span class="tb-label">Jetzt loslegen</span></button>
+    </nav>
+  </div>
+  <div class="progress-strip"><div class="progress-fill" id="progFill" style="width:16.6%"></div></div>
+</div>
+
+<div class="main">
+
+<!-- ══ PANEL 0: Wie funktioniert das? ══ -->
+<div class="panel active" id="panel0">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Schritt 1 von 6</div>
+      <div class="hero-title">Heizen mit der Energie der Luft — wie funktioniert das?</div>
+      <div class="hero-sub">Bevor wir Ihnen zeigen, warum die ZEWOTHERM Wärmepumpe perfekt für Sie ist — hier das Prinzip in zwei Minuten erklärt.</div>
+      <div class="hero-chips">
+        <span class="chip g">🌿 100% förderfähig</span>
+        <span class="chip">⚡ Bis zu 6× effizienter als Gas</span>
+        <span class="chip a">Keine Gasleitung mehr nötig</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-icon" style="background:#EBF5FB">🔄</div><div><h3>Vier Schritte — ein kontinuierlicher Kreislauf</h3><p>So wird Außenluft zu Wärme für Ihr Zuhause</p></div></div>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num" style="background:#EBF5FB;color:var(--blue)">1</div>
+      <h5>Wärme aus der Luft</h5>
+      <p>Selbst bei −15°C steckt noch nutzbare Energie in der Außenluft. Die Wärmepumpe zieht sie kostenlos heraus.</p>
+      <div class="flow-arr">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:#FEF7E8;color:var(--amber)">2</div>
+      <h5>Verdichten & Erwärmen</h5>
+      <p>Ein Verdichter erhöht Druck und Temperatur des Kältemittels stark — wie ein umgekehrter Kühlschrank.</p>
+      <div class="flow-arr">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:#EDFBF3;color:var(--green)">3</div>
+      <h5>Wärme ins Haus</h5>
+      <p>Die erzeugte Wärme fließt ins Heizungswasser — für Fußbodenheizung, Heizkörper oder Warmwasser.</p>
+      <div class="flow-arr">›</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num" style="background:var(--gray-100);color:var(--gray-500)">4</div>
+      <h5>Kreislauf neu</h5>
+      <p>Das Kältemittel kehrt zurück und der Prozess startet von vorne — automatisch, rund um die Uhr.</p>
+    </div>
+  </div>
+
+  <div class="info green" style="margin-top:16px"><span class="ico">💡</span><div><strong>Die einfache Erklärung</strong>Stellen Sie sich eine Wärmepumpe wie einen umgekehrten Kühlschrank vor: Statt Kälte nach innen zu pumpen, holt sie Wärme von draußen ins Haus. Das Haus wird warm, die Energiekosten sinken drastisch.</div></div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#EDFBF3">📊</div><div><h3>Was bedeutet eigentlich SCOP?</h3><p>Die wichtigste Zahl — einfach erklärt</p></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="big-stat">
+        <div class="big-num g">5,58</div><div class="big-unit">SCOP</div>
+        <div class="big-label">ZEWO ALPHA G15 bei 35°C Vorlauf</div>
+      </div>
+      <div class="info blue" style="margin-bottom:0"><span class="ico">🧮</span><div><strong>Was das für Sie bedeutet</strong>Aus <strong>1 kWh Strom</strong> macht die Wärmepumpe <strong>5,58 kWh Wärme</strong>. Eine Gasheizung erzeugt maximal 1 kWh Wärme — also fast 6× effizienter.</div></div>
+    </div>
+    <div class="card">
+      <h4>SCOP im Vergleich</h4>
+      <div class="scop-row"><div class="scop-meta"><span class="scop-name">🏆 ZEWO LAMBDA EU10L</span><span class="scop-val" style="color:var(--green)">6,10</span></div><div class="scop-track"><div class="scop-fill sf-green" style="width:87%"></div></div></div>
+      <div class="scop-row"><div class="scop-meta"><span class="scop-name">⚡ ZEWO ALPHA G15</span><span class="scop-val" style="color:var(--green)">5,58</span></div><div class="scop-track"><div class="scop-fill sf-green" style="width:80%"></div></div></div>
+      <div class="scop-row"><div class="scop-meta"><span class="scop-name">Markt A+++ Durchschnitt</span><span class="scop-val" style="color:var(--gray-500)">~4,1</span></div><div class="scop-track"><div class="scop-fill sf-gray" style="width:59%"></div></div></div>
+      <div class="scop-row"><div class="scop-meta"><span class="scop-name">Moderne Gasheizung</span><span class="scop-val" style="color:var(--gray-500)">~0,98</span></div><div class="scop-track"><div class="scop-fill sf-lt" style="width:14%"></div></div></div>
+      <p style="font-size:12px;color:var(--gray-500);margin-top:10px">Je höher, desto weniger Strom Sie bezahlen.</p>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#EDFBF3">🌿</div><div><h3>R290 — das natürliche Kältemittel in allen ZEWOTHERM-Wärmepumpen</h3></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <ul class="feat-list">
+        <li><div class="fi" style="background:#EDFBF3">🌍</div><div><strong>Treibhauspotenzial GWP = 3</strong><span>Das frühere R410A hat GWP 2.088 — R290 ist 700× klimafreundlicher</span></div></li>
+        <li><div class="fi" style="background:#EBF5FB">🔒</div><div><strong>Vollständig geschlossen im Außengerät</strong><span>Im Haus befindet sich kein Kältemittel — absolut sicher, kein Kälteschein nötig</span></div></li>
+        <li><div class="fi" style="background:#FEF7E8">✅</div><div><strong>Zukunftssicher & BAFA-förderfähig</strong><span>Kein EU-Phase-out — Sie sind langfristig auf der sicheren Seite</span></div></li>
+        <li><div class="fi" style="background:#EDFBF3">💰</div><div><strong>Günstigere Installation</strong><span>Kein Kälteschein für Installateure nötig — das spart Zeit und Kosten</span></div></li>
+      </ul>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div><h4>Was bedeutet das für Ihren Alltag?</h4><p style="margin-bottom:14px">Absolut nichts — und das ist der Punkt. Sie profitieren von niedrigen Installationskosten und Zukunftssicherheit, ohne etwas ändern zu müssen.</p></div>
+      <div class="quote">Alle ZEWOTHERM-Wärmepumpen verwenden R290 — das natürlichste, umweltfreundlichste Kältemittel am Markt. GWP von nur 3.</div>
+      <div class="info green" style="margin-bottom:0"><span class="ico">🛡️</span><div>Durch die Monoblock-Bauweise befindet sich das gesamte Kältemittel sicher im Außengerät. Im Gebäude führen nur normale Heizungsleitungen.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 1: Was bringt mir das? ══ -->
+<div class="panel" id="panel1">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Schritt 2 von 6</div>
+      <div class="hero-title">Was Sie konkret gewinnen — in Zahlen und im Alltag</div>
+      <div class="hero-sub">Weniger Kosten, mehr Komfort, Unabhängigkeit von Gas und Öl. Hier sehen Sie, was eine ZEWOTHERM Wärmepumpe für Sie wirklich verändert.</div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-icon" style="background:#FEF7E8">💶</div><div><h3>Was Sie gegenüber einer Gasheizung sparen</h3><p>Konkrete Zahlen für ein typisches Einfamilienhaus</p></div></div>
+  <div class="saving-block">
+    <div class="saving-num">800 €</div>
+    <div class="saving-text">
+      <h4>Mögliche Ersparnis pro Jahr</h4>
+      <p>Ein typisches Einfamilienhaus mit 15.000 kWh Jahresbedarf spart mit der ZEWO LAMBDA gegenüber einer modernen Gasheizung ca. 700–1.200 € pro Jahr — je nach Gaspreis und Stromtarif.</p>
+    </div>
+  </div>
+
+  <div class="card-grid-3">
+    <div class="card"><div class="big-stat"><div class="big-num a">30</div><div class="big-unit">%</div><div class="big-label">weniger Stromverbrauch als andere A+++ Wärmepumpen (LAMBDA)</div></div></div>
+    <div class="card"><div class="big-stat"><div class="big-num g">6×</div><div class="big-unit"></div><div class="big-label">mehr Wärme pro kWh Strom als eine Gasheizung pro Gas-kWh liefert</div></div></div>
+    <div class="card"><div class="big-stat"><div class="big-num b">35</div><div class="big-unit">%</div><div class="big-label">Förderung durch BAFA möglich — direkt vom Staat geschenkt</div></div></div>
+  </div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#EDFBF3">🏠</div><div><h3>Was sich in Ihrem Alltag verändert</h3></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <ul class="feat-list">
+        <li><div class="fi" style="background:#EDFBF3">🌡️</div><div><strong>Gleichmäßige Wärme, kein Takten</strong><span>Die vollmodulierende Technik passt die Leistung stufenlos an — angenehm gleichmäßige Raumtemperaturen den ganzen Tag</span></div></li>
+        <li><div class="fi" style="background:#EBF5FB">🔇</div><div><strong>Kaum zu hören</strong><span>Ab 32,5 dB(A) — das ist leiser als ein ruhiges Gespräch. Auch direkt neben dem Schlafzimmerfenster geeignet</span></div></li>
+        <li><div class="fi" style="background:#FEF7E8">❄️</div><div><strong>Im Sommer auch kühlen</strong><span>Einfach umschalten: dieselbe Anlage, die im Winter heizt, kühlt im Sommer angenehm — kein zweites Gerät nötig</span></div></li>
+        <li><div class="fi" style="background:#EDFBF3">📱</div><div><strong>Steuerung per App & Fernwartung</strong><span>Temperatur und Verbrauch immer im Blick, von überall. Techniker können Fehler oft remote lösen, ohne vorbeizukommen</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="feat-list">
+        <li><div class="fi" style="background:#EDFBF3">🌿</div><div><strong>Unabhängig von Gas und Öl</strong><span>Keine Gaspreisschocks mehr, kein Öllieferant, keine Abhängigkeit von fossilen Brennstoffen</span></div></li>
+        <li><div class="fi" style="background:#FEF7E8">💰</div><div><strong>Wertsteigerung Ihrer Immobilie</strong><span>Der Energieausweis verbessert sich deutlich. Immobilien mit Wärmepumpe erzielen messbar höhere Verkaufspreise</span></div></li>
+        <li><div class="fi" style="background:#EBF5FB">🔧</div><div><strong>Weniger Wartungsaufwand</strong><span>Keine Abgasprüfung, kein Kamin, keine Öllieferung. Wartungsintervalle deutlich günstiger als bei Gas oder Öl</span></div></li>
+        <li><div class="fi" style="background:#EDFBF3">📅</div><div><strong>5 Jahre Vollgarantie optional</strong><span>ZEWOTHERM überwacht Ihre Anlage dauerhaft per Fernwartung und greift bei Problemen sofort ein</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#EBF5FB">🏛️</div><div><h3>Was der Staat dazugibt: BEG-Förderung</h3></div></div>
+  <div class="card">
+    <table class="cmp-table">
+      <thead><tr><th>Förderkomponente</th><th>Betrag</th><th>Voraussetzung</th></tr></thead>
+      <tbody>
+        <tr><td>Basisförderung BAFA</td><td class="good">15 %</td><td>Heizungstausch, JAZ ≥ 3,0</td></tr>
+        <tr><td>Klima-Speed-Bonus</td><td class="good">+20 %</td><td>Alte Öl-/Gasheizung wird ersetzt</td></tr>
+        <tr><td>Einkommensbonus</td><td class="good">+30 %</td><td>Haushalts-Einkommen ≤ 40.000 €/Jahr</td></tr>
+        <tr><td><strong>Maximum kombiniert</strong></td><td class="good" style="font-size:15px;font-weight:800">bis 70 %</td><td>Auf förderfähige Kosten bis 30.000 €</td></tr>
+      </tbody>
+    </table>
+    <div class="info amber" style="margin-top:14px;margin-bottom:0"><span class="ico">💡</span><div><strong>Konkret:</strong> Bei einer Investition von 20.000 € und 35% Förderung erhalten Sie <strong>7.000 € zurück vom Staat</strong>. Revoltaic begleitet den gesamten Antragsweg — Sie müssen sich um nichts kümmern.</div></div>
+  </div>
+</div>
+
+<!-- ══ PANEL 2: ZEWO ALPHA ══ -->
+<div class="panel" id="panel2">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Schritt 3 von 6 · Ihr Produkt</div>
+      <div class="hero-title">ZEWO Wärmepumpe ALPHA — das perfekte Preis-Leistungs-Paket</div>
+      <div class="hero-sub">Für Einfamilienhäuser und Sanierungen: zuverlässig, extrem leise, vollmodulierend — mit einem der besten SCOP-Werte seiner Klasse.</div>
+      <div class="hero-chips">
+        <span class="chip g">SCOP 5,58 · A+++</span>
+        <span class="chip">32,5 dB(A) — extrem leise</span>
+        <span class="chip">R290 · Monoblock</span>
+        <span class="chip a">7 kW &amp; 15 kW</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-icon" style="background:#EBF5FB">⭐</div><div><h3>Was die ALPHA so besonders macht</h3></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <ul class="feat-list">
+        <li><div class="fi" style="background:#EDFBF3">🔇</div><div><strong>32,5 dB(A) — leisestes Gerät seiner Klasse</strong><span>Ruhiger als ein normales Gespräch. Problemlos neben Terrassensitzplätzen oder unter dem Schlafzimmerfenster</span></div></li>
+        <li><div class="fi" style="background:#FEF7E8">🌡️</div><div><strong>Vorlauf bis 75°C — funktioniert mit alten Heizkörpern</strong><span>Kein Umbau nötig. Die ALPHA heizt auch ältere Bestandsgebäude zuverlässig auf Wohlfühltemperatur</span></div></li>
+        <li><div class="fi" style="background:#EBF5FB">⚡</div><div><strong>Vollmodulierend: 1,78 bis 15,12 kW</strong><span>Stufenlose Leistungsanpassung — kein Verschleiß durch häufiges Ein- und Ausschalten</span></div></li>
+        <li><div class="fi" style="background:#EDFBF3">🌿</div><div><strong>R290 — nur 0,65 / 1,32 kg Kältemittel</strong><span>Geringste Füllmengen am Markt, vollständig im Außengerät — kein Kälteschein nötig</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="feat-list">
+        <li><div class="fi" style="background:#EBF5FB">❄️</div><div><strong>Heizen & Kühlen mit einem System</strong><span>Im Sommer auf Kühlung umschalten — kein zweites Klimagerät kaufen. Ganzjährig komfortables Raumklima</span></div></li>
+        <li><div class="fi" style="background:#FEF7E8">☀️</div><div><strong>Bereit für Ihre Photovoltaikanlage</strong><span>SG-Ready-Schnittstelle eingebaut — nutzt automatisch günstigsten Solarstrom, wenn die Sonne scheint</span></div></li>
+        <li><div class="fi" style="background:#EBF5FB">🔧</div><div><strong>PowerBox: Elektriker &amp; Heizungsbauer unabhängig</strong><span>Die vorverdrahtete Steuerbox ermöglicht unabhängige Montage — spart Zeit und vermeidet Wartezeiten</span></div></li>
+        <li><div class="fi" style="background:#EDFBF3">🛡️</div><div><strong>5 Jahre Vollgarantie optional</strong><span>Mit dauerhafter Fernüberwachung — Probleme werden erkannt, bevor Sie sie bemerken</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#EBF5FB">📋</div><div><h3>Die Modelle im Überblick</h3></div></div>
+  <div class="card-grid">
+    <div class="card" style="border-top:3px solid var(--blue)">
+      <h4>ALPHA G7 kW</h4>
+      <div style="font-size:12px;color:var(--gray-500);margin-bottom:12px">1-phasig / 230 V</div>
+      <div class="spec-row"><span class="spec-key">Geeignet für Gebäude bis ca.</span><span class="spec-val">120–150 m²</span></div>
+      <div class="spec-row"><span class="spec-key">SCOP bei 35°C</span><span class="spec-val green">5,38 (A+++)</span></div>
+      <div class="spec-row"><span class="spec-key">SCOP bei 55°C</span><span class="spec-val green">4,05 (A+++)</span></div>
+      <div class="spec-row"><span class="spec-key">Schall Nacht in 3m</span><span class="spec-val green">32,5 dB(A)</span></div>
+      <div class="spec-row"><span class="spec-key">Max. Vorlauftemperatur</span><span class="spec-val">75 °C</span></div>
+      <div class="spec-row"><span class="spec-key">Kältemittelmenge</span><span class="spec-val">0,65 kg R290</span></div>
+      <div class="info blue" style="margin-top:12px;margin-bottom:0"><span class="ico">🎯</span><div>Ideal für: EFH, Sanierungen, enge Bebauung mit Lärmauflagen</div></div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--green)">
+      <h4>ALPHA G15 kW <span class="best-badge">Bestseller</span></h4>
+      <div style="font-size:12px;color:var(--gray-500);margin-bottom:12px">3-phasig / 400 V</div>
+      <div class="spec-row"><span class="spec-key">Geeignet für Gebäude bis ca.</span><span class="spec-val">200–250 m²</span></div>
+      <div class="spec-row"><span class="spec-key">SCOP bei 35°C</span><span class="spec-val green">5,58 (A+++)</span></div>
+      <div class="spec-row"><span class="spec-key">SCOP bei 55°C</span><span class="spec-val green">4,21 (A+++)</span></div>
+      <div class="spec-row"><span class="spec-key">Schall Nacht in 3m</span><span class="spec-val green">33,4 dB(A)</span></div>
+      <div class="spec-row"><span class="spec-key">Max. Vorlauftemperatur</span><span class="spec-val">75 °C</span></div>
+      <div class="spec-row"><span class="spec-key">Kältemittelmenge</span><span class="spec-val">1,32 kg R290</span></div>
+      <div class="info green" style="margin-top:12px;margin-bottom:0"><span class="ico">🎯</span><div>Ideal für: Typisches EFH, Sanierung &amp; Neubau, vielseitig einsetzbar</div></div>
+    </div>
+  </div>
+
+  <div class="guarantee" style="margin-top:4px">
+    <div style="font-size:48px">🛡️</div>
+    <div><h4>5 Jahre Vollgarantie — Ihr Rundum-Schutz</h4><p>Optional für beide ALPHA-Modelle buchbar. ZEWOTHERM überwacht Ihre Anlage dauerhaft über das Fernwartungsportal. Fehlermeldungen werden erkannt und behoben — oft bevor Sie es überhaupt bemerken.</p></div>
+  </div>
+</div>
+
+<!-- ══ PANEL 3: ZEWO LAMBDA ══ -->
+<div class="panel" id="panel3">
+  <div class="hero">
+    <div class="hero-inner" style="background:linear-gradient(135deg,#0B1F3A 0%,#0D2E52 50%,#155095 100%)">
+      <div class="hero-eyebrow">Schritt 4 von 6 · Das Premium-Modell</div>
+      <div class="hero-title">ZEWO Wärmepumpe LAMBDA — Effizienz auf Erdwärmepumpen-Niveau</div>
+      <div class="hero-sub">Der patentierte 3K-Prozess macht die LAMBDA zur effizientesten Luft-Wasser-Wärmepumpe auf dem Markt. Hergestellt in Deutschland.</div>
+      <div class="hero-chips">
+        <span class="chip g">SCOP bis 6,10</span>
+        <span class="chip">5 Modelle: 10–35 kW</span>
+        <span class="chip">Made in Germany</span>
+        <span class="chip a">30% sparsamer als A+++</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-icon" style="background:#EDFBF3">🔬</div><div><h3>Was ist der 3K-Prozess — und warum ist er so wichtig für Sie?</h3></div></div>
+  <div class="card">
+    <div class="card-grid" style="margin-bottom:0">
+      <div>
+        <h4>Das Geheimnis der LAMBDA</h4>
+        <p style="margin-bottom:12px">Bei einer herkömmlichen Wärmepumpe liegt die Verdampfungstemperatur des Kältemittels 8–12 Kelvin unter der Außenlufttemperatur. Die LAMBDA schafft nur <strong>3 Kelvin</strong>.</p>
+        <p style="margin-bottom:12px">Dieser Abstand bestimmt direkt, wie viel Strom der Verdichter verbraucht. Weniger Abstand = weniger Strom = weniger Heizkosten für Sie.</p>
+        <div class="info green" style="margin-bottom:0"><span class="ico">🏆</span><div><strong>Das Ergebnis</strong>SCOP 6,10 — die LAMBDA bewegt sich auf dem Niveau von Erdwärmepumpen, ohne Erdbohrung, ohne Eingriff ins Grundstück.</div></div>
+      </div>
+      <div>
+        <h4>Was das für Ihre Heizkosten bedeutet</h4>
+        <div class="scop-row" style="margin-top:8px">
+          <div class="scop-meta"><span class="scop-name" style="font-weight:700">🏆 LAMBDA EU10L (Ihre Wärmepumpe)</span><span class="scop-val" style="color:var(--green)">6,10</span></div>
+          <div class="scop-track"><div class="scop-fill sf-green" style="width:87%"></div></div>
+        </div>
+        <div class="scop-row">
+          <div class="scop-meta"><span class="scop-name">Erdwärmepumpe (Sole/Wasser)</span><span class="scop-val" style="color:var(--gray-500)">~5,5–6,0</span></div>
+          <div class="scop-track"><div class="scop-fill" style="width:83%;background:linear-gradient(90deg,#64748B,#94A3B8)"></div></div>
+        </div>
+        <div class="scop-row">
+          <div class="scop-meta"><span class="scop-name">Premium Markt A+++</span><span class="scop-val" style="color:var(--gray-500)">~4,1</span></div>
+          <div class="scop-track"><div class="scop-fill sf-gray" style="width:59%"></div></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--green);font-weight:700;margin-top:10px">LAMBDA = Erdwärmepumpen-Effizienz. Als Luft-Gerät. Ohne Bohrung.</p>
+        <div class="info amber" style="margin-top:12px;margin-bottom:0"><span class="ico">💰</span><div>30% weniger Strom als A+++ bedeutet bei 15.000 kWh Bedarf ca. <strong>450–600 € mehr Ersparnis pro Jahr</strong>.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#EBF5FB">📊</div><div><h3>Alle LAMBDA-Modelle — für jede Gebäudegröße</h3></div></div>
+  <div class="card" style="overflow-x:auto;padding:0">
+    <table class="cmp-table">
+      <thead><tr><th>Modell</th><th>Geeignet für</th><th>SCOP 35°C</th><th>SCOP 55°C</th><th>Schall</th><th>Leistung</th></tr></thead>
+      <tbody>
+        <tr><td><strong>EU10L</strong></td><td>EFH bis ~130 m²</td><td class="good">6,10</td><td class="good">4,50</td><td>45 dB(A)</td><td>1,7–11,6 kW</td></tr>
+        <tr><td><strong>EU13L</strong></td><td>EFH bis ~180 m²</td><td class="good">5,70</td><td class="good">4,50</td><td>44 dB(A)</td><td>2,9–15 kW</td></tr>
+        <tr><td><strong>EU15L</strong></td><td>EFH bis ~220 m²</td><td class="good">5,73</td><td class="good">4,47</td><td>46 dB(A)</td><td>4,5–16,5 kW</td></tr>
+        <tr><td><strong>EU20L</strong></td><td>MFH / Gewerbe</td><td class="good">5,68</td><td class="good">4,48</td><td>50 dB(A)</td><td>5,6–25,1 kW</td></tr>
+        <tr><td><strong>EU35L</strong> <span class="new-badge">NEU</span></td><td>MFH / Großgebäude</td><td class="good">6,06</td><td class="good">4,55</td><td>53 dB(A)</td><td>7,0–37,7 kW</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid" style="margin-top:16px">
+    <div class="card">
+      <ul class="feat-list">
+        <li><div class="fi" style="background:#EDFBF3">🇩🇪</div><div><strong>Hergestellt in Deutschland</strong><span>Qualität, die man sieht und spürt — entwickelt und produziert nach höchsten deutschen Standards</span></div></li>
+        <li><div class="fi" style="background:#EBF5FB">📱</div><div><strong>VPN-Fernwartung</strong><span>Ihr Techniker kann die Anlage von überall einsehen und optimieren — maximale Betriebssicherheit rund um die Uhr</span></div></li>
+        <li><div class="fi" style="background:#FEF7E8">🌡️</div><div><strong>70°C Vorlauf ohne Heizstab</strong><span>Auch für ältere Heizkörper — ohne teuren Umbau und ohne zusätzlichen Strombedarf</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="feat-list">
+        <li><div class="fi" style="background:#FEF7E8">🤖</div><div><strong>ZEWO Dynamics: KI-gestütztes Energiemanagement</strong><span>Nutzt PV-Prognosen, Wettervorhersagen und günstige Stromzeiten vollautomatisch — ohne dass Sie etwas tun müssen</span></div></li>
+        <li><div class="fi" style="background:#EDFBF3">📉</div><div><strong>Deutlich weniger Abtauzyklen</strong><span>Der 3K-Prozess verhindert häufige Vereisung — spart Strom und erhöht die Lebensdauer der Anlage</span></div></li>
+        <li><div class="fi" style="background:#EBF5FB">🛡️</div><div><strong>5 Jahre Vollgarantie</strong><span>Mit dauerhafter Fernüberwachung — Ihre Anlage ist langfristig in besten Händen</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANEL 4: PV & Strom sparen ══ -->
+<div class="panel" id="panel4">
+  <div class="hero">
+    <div class="hero-inner" style="background:linear-gradient(135deg,#0F3D1A 0%,#155C28 50%,#1A7A3C 100%)">
+      <div class="hero-eyebrow">Schritt 5 von 6 · Der Turbo</div>
+      <div class="hero-title">Wärmepumpe + Photovoltaik = Heizen für fast nichts</div>
+      <div class="hero-sub">Wer seine Wärmepumpe mit einer PV-Anlage kombiniert, heizt die meiste Zeit mit selbst produziertem Sonnenstrom — die Betriebskosten sinken nochmals drastisch.</div>
+      <div class="hero-chips">
+        <span class="chip g">Bis 60% Eigenverbrauch</span>
+        <span class="chip">SG Ready ab Werk</span>
+        <span class="chip a">ZEWO Dynamics KI-EMS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-icon" style="background:#EDFBF3">☀️</div><div><h3>So arbeiten Wärmepumpe und PV-Anlage zusammen</h3></div></div>
+  <div class="pv-flow">
+    <div class="pv-box"><div class="pico">☀️</div><strong>Ihre PV-Anlage</strong><span>Produziert günstigsten Solarstrom — auch an bewölkten Tagen</span></div>
+    <div class="pv-arrow">→</div>
+    <div class="pv-box" style="border-color:var(--amber);background:var(--amber-lt)"><div class="pico">🤖</div><strong>ZEWO Dynamics</strong><span>KI erkennt: Sonne scheint → Wärmepumpe jetzt betreiben</span></div>
+    <div class="pv-arrow">→</div>
+    <div class="pv-box" style="border-color:var(--green);background:var(--green-lt)"><div class="pico">🏠</div><strong>Ihr Haus</strong><span>Wird mit kostenlosem Sonnenstrom warm — Energiekosten nahe null</span></div>
+  </div>
+
+  <div class="card-grid-3" style="margin-top:16px">
+    <div class="card"><div class="big-stat"><div class="big-num g">60</div><div class="big-unit">%</div><div class="big-label">Ihres PV-Stroms wird von der Wärmepumpe genutzt — statt teuer eingespeist</div></div></div>
+    <div class="card"><div class="big-stat"><div class="big-num a">40</div><div class="big-unit">%</div><div class="big-label">weniger Heizkosten mit PV-Kombination gegenüber reinem Netzbetrieb</div></div></div>
+    <div class="card"><div class="big-stat"><div class="big-num b">0</div><div class="big-unit">g CO₂</div><div class="big-label">Heizen mit 100% Solarstrom — vollständig klimaneutral möglich</div></div></div>
+  </div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#FEF7E8">🤖</div><div><h3>ZEWO Dynamics — der intelligente Energie-Butler</h3><p>Exklusiv verfügbar mit der ZEWO LAMBDA</p></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <ul class="feat-list">
+        <li><div class="fi" style="background:#FEF7E8">🧠</div><div><strong>KI-Energiefahrpläne</strong><span>ZEWO Dynamics schaut voraus: Wettervorhersage + PV-Prognose + Strompreise → plant automatisch günstigste Heizzeiträume</span></div></li>
+        <li><div class="fi" style="background:#EDFBF3">📉</div><div><strong>Dynamische Stromtarife</strong><span>Bezieht Strom direkt von der Börse zu günstigen Zeiten — z.B. nachts oder bei viel Wind. Max. 14 ct/kWh garantiert</span></div></li>
+        <li><div class="fi" style="background:#EBF5FB">🔗</div><div><strong>Alles vernetzt</strong><span>Wärmepumpe, PV-Anlage, Batteriespeicher und Wallbox werden gemeinsam optimiert</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Ein konkretes Beispiel aus dem Alltag</h4>
+      <p style="font-size:13.5px;color:var(--gray-500);line-height:1.7;margin-bottom:14px">
+        ☀️ <strong>10:00 Uhr:</strong> Sonne scheint — ZEWO Dynamics startet die Wärmepumpe. Das Haus wird thermisch vorgeladen mit kostenlosem Solarstrom.<br><br>
+        ☁️ <strong>18:00 Uhr:</strong> Bewölkung zieht auf — das Haus ist bereits warm, die Wärmepumpe ruht.<br><br>
+        🌙 <strong>02:00 Uhr:</strong> Strompreis fällt auf 5 ct/kWh — Dynamics nutzt das Zeitfenster automatisch aus.
+      </p>
+      <div class="info green" style="margin-bottom:0"><span class="ico">💰</span><div><strong>Das Ergebnis</strong>Ihre Heizkosten sinken auf ein Minimum — ganz ohne dass Sie etwas tun müssen.</div></div>
+    </div>
+  </div>
+
+  <div class="info blue"><span class="ico">📦</span><div><strong>Auch ohne PV starten Sie richtig</strong>Beide ZEWOTHERM-Modelle sind ab Werk SG-Ready — wenn Sie sich später für eine PV-Anlage entscheiden, ist Ihre Wärmepumpe bereits vorbereitet. Kein Umbau, kein Zusatzgerät.</div></div>
+</div>
+
+<!-- ══ PANEL 5: Jetzt loslegen ══ -->
+<div class="panel" id="panel5">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Schritt 6 von 6 · Ihr nächster Schritt</div>
+      <div class="hero-title">Sie haben alles gesehen — jetzt machen wir es konkret für Sie</div>
+      <div class="hero-sub">Revoltaic begleitet Sie von der ersten Frage bis zur laufenden Anlage. Komplett, persönlich, ohne Aufwand für Sie.</div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="sec-icon" style="background:#EBF5FB">📋</div><div><h3>So läuft es ab — von heute bis zur laufenden Wärmepumpe</h3></div></div>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-num" style="background:#EBF5FB;color:var(--blue)">1</div><h5>Kostenloses Erstgespräch</h5><p>Wir besprechen Ihr Objekt und Ihre Wünsche — 30 Minuten, unverbindlich, ohne Druck.</p><div class="flow-arr">›</div></div>
+    <div class="flow-step"><div class="flow-num" style="background:#FEF7E8;color:var(--amber)">2</div><h5>Vor-Ort & Angebot</h5><p>Unser Techniker kommt zu Ihnen, ermittelt die Heizlast und erstellt ein Angebot inkl. Förderberechnung.</p><div class="flow-arr">›</div></div>
+    <div class="flow-step"><div class="flow-num" style="background:#EDFBF3;color:var(--green)">3</div><h5>Förderantrag & Planung</h5><p>Wir stellen den BAFA-Antrag für Sie — und planen Installation, Elektrik und Hydraulik bis ins Detail.</p><div class="flow-arr">›</div></div>
+    <div class="flow-step"><div class="flow-num" style="background:#EDFBF3;color:var(--green)">4</div><h5>Installation & Betrieb</h5><p>Unser Fachteam installiert und nimmt in Betrieb. Inklusive Einweisung und ZEWOTHERM-Werkskundendienst.</p></div>
+  </div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#EBF5FB">⚖️</div><div><h3>ALPHA oder LAMBDA? Die schnelle Entscheidungshilfe</h3></div></div>
+  <div class="card" style="overflow-x:auto;padding:0">
+    <table class="cmp-table">
+      <thead><tr><th>Kriterium</th><th>ZEWO ALPHA</th><th>ZEWO LAMBDA</th></tr></thead>
+      <tbody>
+        <tr><td>Ideale Gebäudegröße</td><td>EFH bis 200 m²</td><td class="good">EFH / MFH / Gewerbe</td></tr>
+        <tr><td>SCOP Jahreseffizienz</td><td>5,38 – 5,58</td><td class="good">5,68 – 6,10</td></tr>
+        <tr><td>Schallpegel</td><td class="good">32,5 dB(A) — bester Wert</td><td>44–53 dB(A)</td></tr>
+        <tr><td>Max. Vorlauftemperatur</td><td class="good">75°C</td><td>70°C</td></tr>
+        <tr><td>3K-Prozess</td><td class="muted">—</td><td class="good">✅ Patentiert</td></tr>
+        <tr><td>Made in Germany</td><td class="muted">—</td><td class="good">🇩🇪 Ja</td></tr>
+        <tr><td>ZEWO Dynamics KI-EMS</td><td>SG Ready vorbereitet</td><td class="good">✅ Vollintegration</td></tr>
+        <tr><td>Positionierung</td><td>💰 Bestes Preis-Leistungs-Verhältnis</td><td class="good">🏆 Maximum Effizienz &amp; Qualität</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec" style="margin-top:32px"><div class="sec-icon" style="background:#EDFBF3">🏆</div><div><h3>Warum Kunden Revoltaic &amp; ZEWOTHERM wählen</h3></div></div>
+  <div class="card-grid-3">
+    <div class="card"><div style="font-size:32px;margin-bottom:10px">🎯</div><h4>Persönliche Beratung</h4><p>Kein Callcenter. Ihr persönlicher Berater kennt Ihr Objekt und findet die optimale Lösung — nicht die teuerste.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:10px">📋</div><h4>Wir übernehmen den Papierkram</h4><p>BAFA-Antrag, Netzanmeldung, Inbetriebnahmeprotokoll — wir erledigen das komplett für Sie.</p></div>
+    <div class="card"><div style="font-size:32px;margin-bottom:10px">🔧</div><h4>Alles aus einer Hand</h4><p>Planung, Installation, Elektrik, Inbetriebnahme und Service — ein Ansprechpartner für alles.</p></div>
+  </div>
+
+  <div class="cta-block">
+    <h3>Bereit für Ihre neue Heizung?</h3>
+    <p>Lassen Sie uns gemeinsam herausfinden, welches Modell perfekt zu Ihrem Haus passt — kostenlos, unverbindlich und persönlich.</p>
+    <div>
+      <a class="btn-primary" href="mailto:info@revoltaic.de?subject=Kostenlose%20W%C3%A4rmepumpen-Beratung&body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20W%C3%A4rmepumpe%20von%20ZEWOTHERM%20und%20m%C3%B6chte%20eine%20kostenlose%20Beratung%20anfragen.%0A%0AMit%20freundlichen%20Gr%C3%BC%C3%9Fen">📩 Kostenlose Beratung anfragen</a>
+      <a class="btn-outline" href="tel:+49">📞 Direkt anrufen</a>
+    </div>
+    <div class="cta-note">Unverbindlich · Kostenlos · Kein Spam · Ihr persönlicher Berater antwortet innerhalb von 24 Stunden</div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="foot-nav">
+  <div class="foot-label">Schritt <span id="footStep">1</span> von 6 — <span id="footTitle">Wie funktioniert das?</span></div>
+  <div class="foot-btns">
+    <button class="btn-nav btn-back" id="btnBack" onclick="prevPanel()" style="display:none">← Zurück</button>
+    <button class="btn-nav btn-fwd" id="btnFwd" onclick="nextPanel()">Weiter →</button>
+  </div>
+</div>
+
+<script>
+const titles = ['Wie funktioniert das?','Was bringt mir das?','ZEWO ALPHA','ZEWO LAMBDA','PV & Strom sparen','Jetzt loslegen'];
+let cur = 0;
+function showPanel(n) {
+  for(let i=0;i<6;i++){
+    document.getElementById('panel'+i).classList.remove('active');
+    const t=document.getElementById('tab'+i);
+    t.classList.remove('active','done');
+    if(i<n)t.classList.add('done');
+    else if(i===n)t.classList.add('active');
+  }
+  document.getElementById('panel'+n).classList.add('active');
+  document.getElementById('progFill').style.width=((n+1)/6*100)+'%';
+  document.getElementById('footStep').textContent=n+1;
+  document.getElementById('footTitle').textContent=titles[n];
+  document.getElementById('btnBack').style.display=n>0?'':'none';
+  document.getElementById('btnFwd').style.display=n<5?'':'none';
+  cur=n;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextPanel(){if(cur<5)showPanel(cur+1);}
+function prevPanel(){if(cur>0)showPanel(cur-1);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')nextPanel();if(e.key==='ArrowLeft')prevPanel();});
+</script>
+</body>
+</html>
